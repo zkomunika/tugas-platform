@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
-async function getproducts() {
-    const res =await fetch('https://dummyjson.com/products', { 
+async function getProducts() {
+    const res = await fetch('https://dummyjson.com/products', { 
         cache: 'force-cache' 
     });
     
@@ -9,23 +9,40 @@ async function getproducts() {
         throw new Error('Failed to fetch products');
     }
 
-    return res.json();
+    const data = await res.json();
+    return data.products;
 }
 
 export default async function ProductsPage() {
-    const data = await getproducts();
+  const products = await getProducts();
 
-    return (
-        <div style={{padding: "20px"}}>
-            <h1>Products List (SSG)</h1>
+  return (
+    <div className="min-h-screen bg-gray-50 py-10 px-6">
+      <div className="max-w-6xl mx-auto">
+        <h1 className="text-3xl font-bold mb-8 text-center">
+          Product List (SSG)
+        </h1>
 
-            {data.products.map(product => (
-                <div key={product.id} style={{marginBottom: "10px"}}>
-                    <Link href={`/products/${product.id}`}>
-                        <h2>{product.title}</h2>
-                    </Link>
-                </div>
-            ))}
+        <div className="grid md:grid-cols-3 gap-6">
+          {products.map((product) => (
+            <Link
+              key={product.id}
+              href={`/products/${product.id}`}
+              className="bg-white rounded-xl shadow-md hover:shadow-xl transition p-5 block"
+            >
+              <h2 className="text-lg font-semibold mb-2">
+                {product.title}
+              </h2>
+              <p className="text-gray-600 text-sm line-clamp-2">
+                {product.description}
+              </p>
+              <p className="mt-4 font-bold text-blue-600">
+                ${product.price}
+              </p>
+            </Link>
+          ))}
         </div>
-    );
+      </div>
+    </div>
+  );
 }
