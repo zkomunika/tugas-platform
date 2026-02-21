@@ -16,11 +16,38 @@ export default async function ProductPage({ params }) {
     const product = await getProduct(id);
 
     return (
-        <div style={{padding: "20px"}}>
-            <h1>Product Detail (SSR)</h1>
-            <h2>{product.title}</h2>
-            <p>{product.description}</p>
-            <p><strong>Price:</strong> ${product.price}</p>
+  <div className="min-h-screen bg-gray-50 py-10 px-6">
+    <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg p-8">
+      <div className="grid md:grid-cols-2 gap-8">
+        
+        <div>
+          <img
+            src={product.thumbnail}
+            alt={product.title}
+            className="w-full rounded-xl"
+          />
         </div>
-    );
+
+        <div>
+          <h1 className="text-3xl font-bold mb-4">
+            {product.title}
+          </h1>
+
+          <p className="text-gray-600 mb-6">
+            {product.description}
+          </p>
+
+          <p className="text-2xl font-bold text-blue-600 mb-4">
+            ${product.price}
+          </p>
+
+          <button className="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition">
+            Add to Cart
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+);
 }
