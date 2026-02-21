@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 async function getProduct(id) {
     const res = await fetch(`https://dummyjson.com/products/${id}`,{
         cache: 'no-store'
@@ -21,10 +23,13 @@ export default async function ProductPage({ params }) {
       <div className="grid md:grid-cols-2 gap-8">
         
         <div>
-          <img
+          <Image
             src={product.thumbnail}
             alt={product.title}
+            width={500}
+            height={500}
             className="w-full rounded-xl"
+            priority
           />
         </div>
 
