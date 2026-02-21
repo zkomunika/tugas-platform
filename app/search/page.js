@@ -44,7 +44,7 @@ export default function SearchPage() {
     return (
         <div className="min-h-screen bg-gray-50 py-10 px-6">
             <div className="max-w-4xl mx-auto">
-                <h1 className="text-3xl font-bold mb-8 text-center">
+                <h1 className="text-3xl font-bold mb-8 text-center text-gray-900">
                     Product Search (CSR)
                 </h1>
 
@@ -53,7 +53,7 @@ export default function SearchPage() {
                     placeholder="Search product..."
                     value={query}
                     onChange={(e) => handleSearch(e.target.value)}
-                    className="w-full p-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full p-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700 mb-6"
                 />
 
                 <div className="mt-8 grid md:grid-cols-2 gap-6">
