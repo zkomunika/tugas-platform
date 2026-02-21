@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 async function getproducts() {
     const res =await fetch('https://dummyjson.com/products', { 
         cache: 'force-cache' 
@@ -18,8 +20,10 @@ export default async function ProductsPage() {
             <h1>Products List (SSG)</h1>
 
             {data.products.map(product => (
-                <div key={product.id} style={{marginBottom: "10px"}}>   
-                    <h2>{product.title}</h2>
+                <div key={product.id} style={{marginBottom: "10px"}}>
+                    <Link href={`/products/${product.id}`}>
+                        <h2>{product.title}</h2>
+                    </Link>
                 </div>
             ))}
         </div>
