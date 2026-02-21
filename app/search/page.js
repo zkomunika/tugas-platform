@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SearchSkeleton from "@/app/components/SearchSkeleton";
 
 export default function SearchPage() {
     const [query, setQuery] = useState("");
@@ -56,7 +57,10 @@ export default function SearchPage() {
                 />
 
                 <div className="mt-8 grid md:grid-cols-2 gap-6">
-                    {loading && <p>Loading...</p>}
+                    {loading &&
+                        Array.from({ length: 4 }).map((_, i) => (
+                            <SearchSkeleton key={i} />
+                        ))}
                     {error && <p className="text-red-500">{error}</p>}
 
                     {results.map((product) => (
