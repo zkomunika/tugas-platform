@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AddToCartButton from "@/app/components/AddToCartButton";
 
 async function getProduct(id) {
     const res = await fetch(`https://dummyjson.com/products/${id}`,{
@@ -47,7 +48,7 @@ export default async function ProductPage({ params }) {
           </p>
 
           <button className="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition">
-            Add to Cart
+            <AddToCartButton product={product} />
           </button>
         </div>
 
