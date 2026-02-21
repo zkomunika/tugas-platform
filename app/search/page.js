@@ -1,6 +1,6 @@
 "use client";
 
-import {useState} from "react";
+import { useState } from "react";
 
 export default function SearchPage() {
     const [query, setQuery] = useState("");
@@ -17,7 +17,7 @@ export default function SearchPage() {
             return;
         }
 
-        try{
+        try {
             setLoading(true);
             setError(null);
 
@@ -41,26 +41,42 @@ export default function SearchPage() {
     };
 
     return (
-        <div style={{padding: "20px"}}>
-            <h1>Product Search (CSR)</h1>
-            <input
-            type="text"
-            placeholder="Search product..."
-            value={query}
-            onChange={(e) => handleSearch(e.target.value)}
-            style={{padding: "8px", width: "300px"}}
-            />
+        <div className="min-h-screen bg-gray-50 py-10 px-6">
+            <div className="max-w-4xl mx-auto">
+                <h1 className="text-3xl font-bold mb-8 text-center">
+                    Product Search (CSR)
+                </h1>
 
-            <div style={{marginTop: "20px"}}>
-                {loading && <p>Loading...</p>}
-                {error && <p style={{color: "red"}}>{error}</p>}
+                <input
+                    type="text"
+                    placeholder="Search product..."
+                    value={query}
+                    onChange={(e) => handleSearch(e.target.value)}
+                    className="w-full p-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
 
-                {results.map((product) => (
-                    <div key={product.id}>
-                        {product.title}
-                    </div>
-                ))}
+                <div className="mt-8 grid md:grid-cols-2 gap-6">
+                    {loading && <p>Loading...</p>}
+                    {error && <p className="text-red-500">{error}</p>}
+
+                    {results.map((product) => (
+                        <div
+                            key={product.id}
+                            className="bg-white rounded-xl shadow-md p-5"
+                        >
+                            <h2 className="font-semibold mb-2">
+                                {product.title}
+                            </h2>
+                            <p className="text-sm text-gray-600 line-clamp-2">
+                                {product.description}
+                            </p>
+                            <p className="mt-3 font-bold text-blue-600">
+                                ${product.price}
+                            </p>
+                        </div>
+                    ))}
+                </div>
             </div>
         </div>
-    )
+    );
 }
